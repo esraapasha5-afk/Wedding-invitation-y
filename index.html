@@ -6,74 +6,109 @@
 <title>مصطفى & إيمان</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family:'Cairo',sans-serif;
-    background:#0d0d0f;
-    color:#f5eeda;
-    min-height:100vh;
-    display:flex; justify-content:center; align-items:center;
-    padding:20px;
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif;background:#fff0f3;color:#7a3b4a;overflow-x:hidden}
+  section{
+    min-height:100vh;scroll-snap-align:start;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:40px 24px;position:relative;
+    background:radial-gradient(circle at top,#ffe3ea,#fff7f8 70%);
   }
-  .card {
-    width:100%; max-width:520px; text-align:center;
-    padding:45px 28px;
-    border:1px solid #c9a45c;
-    outline:1px solid rgba(201,164,92,.35);
-    outline-offset:8px;
-    border-radius:24px;
-    background:radial-gradient(circle at top,#23201a,#111013 65%);
-    box-shadow:0 25px 70px rgba(0,0,0,.7);
-    animation:fade 1.4s ease both;
+  section::before{
+    content:'';position:absolute;inset:14px;border:1px solid rgba(201,140,90,.55);
+    border-radius:28px;pointer-events:none;
   }
-  @keyframes fade { from{opacity:0; transform:translateY(25px)} to{opacity:1; transform:none} }
-  .ornament { color:#c9a45c; font-size:26px; letter-spacing:8px; }
-  .invite { margin-top:14px; font-weight:300; font-size:18px; color:#e8dcc0; }
-  h1 {
-    font-family:'Amiri',serif; font-size:58px; line-height:1.3;
-    margin:18px 0 8px; color:#e6c87a;
-    text-shadow:0 3px 18px rgba(201,164,92,.35);
+  .flowers{font-size:26px;letter-spacing:6px}
+  h1,h2{font-family:'Amiri',serif;color:#a63d57}
+  h1{font-size:54px;line-height:1.4}
+  h2{font-size:44px;line-height:1.5}
+  p{font-size:20px;line-height:2;color:#8a5563;font-weight:300}
+  button{
+    margin-top:35px;padding:14px 42px;border:none;border-radius:50px;
+    background:linear-gradient(135deg,#f28bab,#e56b8c);color:white;
+    font-family:'Cairo',sans-serif;font-size:18px;cursor:pointer;
+    box-shadow:0 12px 28px rgba(229,107,140,.35);
   }
-  .and { font-size:34px; color:#fff3d6; }
-  img {
-    width:100%; max-height:420px; object-fit:cover;
-    border-radius:18px; border:1px solid rgba(201,164,92,.6);
-    margin:24px 0;
+  #cover{position:fixed;inset:0;z-index:10;transition:opacity 1s ease}
+  #cover.hide{opacity:0;pointer-events:none}
+  img{
+    width:100%;max-width:440px;max-height:62vh;object-fit:cover;
+    border-radius:24px;border:3px solid #f7c8d3;margin-top:25px;
+    box-shadow:0 20px 45px rgba(166,61,87,.18);
   }
-  .date { font-family:'Amiri',serif; font-size:30px; color:#fff3d6; }
-  .place { margin-top:12px; font-size:20px; line-height:1.9; color:#e8dcc0; }
-  .line { width:120px; height:1px; background:#c9a45c; margin:26px auto; }
-  #countdown { color:#c9a45c; font-size:17px; }
+  .date{font-family:'Amiri',serif;font-size:36px;color:#a63d57}
+  .line{width:120px;height:1px;background:#d9a05b;margin:25px auto}
+  .reveal{opacity:0;transform:translateY(35px);transition:all 1.1s ease}
+  .reveal.show{opacity:1;transform:none}
+  .count{display:flex;gap:10px;margin-top:30px;direction:ltr}
+  .box{
+    width:70px;padding:16px 0;border-radius:16px;color:white;
+    background:linear-gradient(160deg,#f4a7bc,#e56b8c);
+    box-shadow:0 12px 25px rgba(229,107,140,.28);
+  }
+  .num{font-size:29px;font-weight:600}
+  .label{font-size:13px}
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="ornament">✦ ✦ ✦</div>
-    <p class="invite">بكل الحب، ندعوكم لمشاركتنا فرحتنا</p>
-    <h1>مصطفى <span class="and">&</span> إيمان</h1>
 
-    <img src="IMG-20261225-WA0026.webp" alt="مصطفى وإيمان">
+<section id="cover">
+  <div class="flowers">🌸 🤍 🌸</div>
+  <h1>بحضوركم<br>تكتمل فرحتنا</h1>
+  <p>نتشرف بدعوتكم لمشاركتنا<br>أجمل لحظات العمر</p>
+  <button onclick="openInvite()">افتحي الدعوة ✉️</button>
+</section>
 
-    <p class="date">الجمعة، ١ يناير ٢٠٢٧</p>
-    <p class="place">إشهار بمسجد حموده<br>بعد صلاة العشاء</p>
+<section class="reveal">
+  <div class="flowers">🌸 🤍 🌸</div>
+  <h2>مصطفى & إيمان</h2>
+  <p>نبضٌ واحد... وبدايةٌ لحكاية العمر</p>
+  <img src="IMG-20261225-WA0026.webp" alt="مصطفى وإيمان">
+  <p style="margin-top:18px">بكل حب ندعوكم لمشاركتنا فرحتنا<br>انزلي لتحت ↓</p>
+</section>
 
-    <div class="line"></div>
-    <p id="countdown"></p>
-    <div class="ornament">✦ ✦ ✦</div>
+<section class="reveal">
+  <div class="flowers">🌸 🤍 🌸</div>
+  <p class="date">الجمعة، ١ يناير ٢٠٢٧</p>
+  <div class="line"></div>
+  <p>إشهار بمسجد أبو حموده<br>بعد صلاة العشاء</p>
+  <p style="margin-top:30px">حضوركم وسام على صدورنا 🤍<br>انزلي لتحت ↓</p>
+</section>
+
+<section class="reveal">
+  <div class="flowers">🌸 🤍 🌸</div>
+  <h2>باقي على فرحتنا</h2>
+  <div class="count">
+    <div class="box"><div class="num" id="d">0</div><div class="label">يوم</div></div>
+    <div class="box"><div class="num" id="h">0</div><div class="label">ساعة</div></div>
+    <div class="box"><div class="num" id="m">0</div><div class="label">دقيقة</div></div>
+    <div class="box"><div class="num" id="s">0</div><div class="label">ثانية</div></div>
   </div>
+  <div class="line"></div>
+  <p>نتطلع لرؤيتكم ومشاركتكم فرحتنا 🤍</p>
+  <div class="flowers">🌸 🤍 🌸</div>
+</section>
 
 <script>
-  const target = new Date('2027-01-01T19:00:00');
-  function update() {
-    const diff = target - new Date();
-    const el = document.getElementById('countdown');
-    if (diff <= 0) { el.textContent = 'اليوم هو يوم الفرحة 🤍'; return; }
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor(diff / 3600000) % 24;
-    const m = Math.floor(diff / 60000) % 60;
-    el.textContent = `باقي ${d} يوم و ${h} ساعة و ${m} دقيقة على فرحتنا`;
+  function openInvite(){
+    document.getElementById('cover').classList.add('hide');
+    window.scrollTo(0,0);
   }
-  update(); setInterval(update, 60000);
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')});
+  },{threshold:.25});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  const target=new Date('2027-01-01T19:00:00');
+  function update(){
+    let diff=Math.max(0,target-new Date());
+    document.getElementById('d').textContent=Math.floor(diff/86400000);
+    document.getElementById('h').textContent=Math.floor(diff/3600000)%24;
+    document.getElementById('m').textContent=Math.floor(diff/60000)%60;
+    document.getElementById('s').textContent=Math.floor(diff/1000)%60;
+  }
+  update(); setInterval(update,1000);
 </script>
 </body>
 </html>
